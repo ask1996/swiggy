@@ -1,0 +1,24 @@
+version: "3.7"
+services:
+  springboot-app:
+    image: springboot-app
+    build: .
+    restart: always
+    ports:
+      - 8081:8081
+    depends_on:
+      - mysqldb
+    environment:
+      MYSQL_HOST: mysqldb
+      MYSQL_USER: root
+      MYSQL_PASSWORD: 1234
+      MYSQL_PORT: 3306
+  mysqldb:
+    container_name: mysqldb
+    image: mysql
+    restart: always
+    ports:
+      - 3307:3306
+    environment:
+      MYSQL_DATABASE: myusers
+      MYSQL_ROOT_PASSWORD: 1234

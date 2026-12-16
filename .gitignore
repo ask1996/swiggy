@@ -1,0 +1,3 @@
+# Local environment files with database credentials
+env
+.env
